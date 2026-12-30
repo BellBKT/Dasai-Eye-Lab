@@ -1,83 +1,155 @@
-<!doctype html>
-<html lang="th"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dasai Eyes - คู่มือต่อสาย</title>
-<style>
-body{margin:0;background:#0b0d12;color:#e9eef7;font:16px/1.55 system-ui,"Noto Sans Thai",Tahoma,sans-serif}
-.w{max-width:720px;margin:0 auto;padding:20px 16px}
-h1{font-size:24px;margin:8px 0}h2{font-size:18px;margin:0 0 8px}
-.box{background:#151a24;border:1px solid #2a3243;border-radius:14px;padding:16px;margin:14px 0}
-.mut{color:#8f9ab0;font-size:14px}.warn{border-color:#ffc857}
-table{width:100%;border-collapse:collapse;margin:8px 0}
-th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #2a3243}
-th{color:#8f9ab0;font-weight:500;font-size:14px}
-code{background:#1b2230;padding:1px 6px;border-radius:6px}
-a{color:#5ad1ff}
-</style></head><body><div class="w">
-<p><a href="index.html">← กลับหน้าติดตั้ง</a></p>
-<h1>คู่มือต่อสาย</h1>
-<p class="mut">ทำตอนถอดสาย USB ออกจากบอร์ดก่อนเสมอ ต่อให้ครบแล้วตรวจอีกรอบค่อยเสียบไฟ</p>
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>คู่มือต่อสาย Dasai Eyes — Dasai Eye Lab</title>
+  <meta name="description" content="รายการอุปกรณ์ ตารางต่อสายจอ ST7789 แอมป์เสียง MAX98357A ขาที่ห้ามใช้บน ESP32-S3-N16R8 MINI และเช็กลิสต์แก้ปัญหา">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-dasai">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="https://bellbkt.github.io/eyes-flasher/">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <circle cx="8" cy="12" r="3.2" stroke="#22d3ee" stroke-width="2"/>
+            <circle cx="16" cy="12" r="3.2" stroke="#ff7a1a" stroke-width="2"/>
+          </svg>
+        </span>
+        <span>DASAI EYE LAB</span>
+      </a>
 
-<div class="box">
-<h2>อุปกรณ์</h2>
-<table>
-<tr><th>ชิ้นส่วน</th><th>รุ่น</th></tr>
-<tr><td>บอร์ด</td><td>DIYMORE ESP32-S3-N16R8 MINI (แฟลช 16 MB, PSRAM 8 MB)</td></tr>
-<tr><td>จอ</td><td>ST7789 1.3 นิ้ว 240×240 SPI (โมดูลที่ไม่มีขา CS)</td></tr>
-<tr><td>แอมป์เสียง</td><td>MAX98357A I2S 3 W</td></tr>
-<tr><td>ลำโพง</td><td>เล็ก 4–8 โอห์ม 3 W ต่อกับแอมป์</td></tr>
-</table>
-</div>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
 
-<div class="box">
-<h2>จอ ST7789 → บอร์ด</h2>
-<table>
-<tr><th>ขาจอ</th><th>ขาบอร์ด</th></tr>
-<tr><td>VCC</td><td>3v3</td></tr>
-<tr><td>GND</td><td>GND</td></tr>
-<tr><td>SCL</td><td>IO12</td></tr>
-<tr><td>SDA</td><td>IO11</td></tr>
-<tr><td>RES</td><td>IO8</td></tr>
-<tr><td>DC</td><td>IO9</td></tr>
-<tr><td>BLK</td><td>IO7</td></tr>
-</table>
-<p class="mut">VCC ของจอต่อ 3v3 ห้ามต่อ VIN (5 V)</p>
-</div>
+      <nav id="nav-links" class="nav-links" aria-label="เมนูหลัก">
+        <a href="https://bellbkt.github.io/eyes-flasher/">← กลับ Eyes Flasher</a>
+        <a href="./">ติดตั้งเฟิร์มแวร์</a>
+        <a class="active" href="wiring.html">คู่มือต่อสาย &amp; อุปกรณ์</a>
+      </nav>
 
-<div class="box">
-<h2>แอมป์ MAX98357A → บอร์ด</h2>
-<table>
-<tr><th>ขาแอมป์</th><th>ขาบอร์ด</th></tr>
-<tr><td>VIN</td><td>VIN (5 V จาก USB) ต่อ 3v3 ก็ทำงาน แต่เสียงเบากว่า</td></tr>
-<tr><td>GND</td><td>GND</td></tr>
-<tr><td>BCLK</td><td>IO4</td></tr>
-<tr><td>LRC</td><td>IO5</td></tr>
-<tr><td>DIN</td><td>IO6</td></tr>
-<tr><td>SD, GAIN</td><td>ปล่อยลอย ไม่ต้องต่อ</td></tr>
-<tr><td>ขั้ว + และ −</td><td>สายลำโพง</td></tr>
-</table>
-<p class="mut">GND ของจอ แอมป์ และบอร์ดต้องต่อถึงกันทั้งหมด</p>
-</div>
+      <div id="browser-status" class="status-pill" aria-live="polite">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="status-text">กำลังตรวจสอบเบราว์เซอร์...</span>
+      </div>
+    </div>
+  </header>
 
-<div class="box warn">
-<h2>ขาที่ห้ามใช้บนบอร์ดนี้</h2>
-<ul>
-<li>IO26, IO33–IO37: ใช้กับแฟลชและ PSRAM ของรุ่น N16R8</li>
-<li>IO0, IO3, IO45, IO46: ขา strapping กำหนดโหมดบูต</li>
-<li>TX, RX: พอร์ต UART0</li>
-<li>IO19, IO20: ใช้กับ USB-C ของบอร์ด</li>
-</ul>
-</div>
+  <main class="container">
+    <section class="hero" style="padding-bottom:18px;">
+      <span class="eyebrow">WIRING GUIDE • ESP32-S3-N16R8 MINI</span>
+      <h1>คู่มือต่อสาย Dasai Eyes</h1>
+      <p class="lead">
+        ทำตอนถอดสาย USB ออกจากบอร์ดก่อนเสมอ ต่อให้ครบแล้วตรวจซ้ำอีกรอบค่อยเสียบไฟ
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-cyan btn-sm" href="./">← กลับหน้าติดตั้งเฟิร์มแวร์</a>
+      </div>
+    </section>
 
-<div class="box">
-<h2>เช็กหลังต่อ</h2>
-<ol>
-<li>ไม่มีสายแตะกันหรือสลับขา</li>
-<li>เสียบ USB-C: ไฟบอร์ดติด จอสว่าง</li>
-<li>จอดำแต่ไฟพื้นหลังติด: ตรวจสาย RES, DC, SCL, SDA</li>
-<li>สีแดงกับน้ำเงินสลับ หรือภาพเป็นริ้ว: สายอาจยาวเกินไป หรือแจ้งผู้พัฒนาให้ลดความเร็ว SPI</li>
-<li>ไม่มีเสียง: ตรวจ BCLK, LRC, DIN และขา SD ต้องไม่ต่อ GND</li>
-<li>หมุนจอ: เข้าหน้าเว็บของบอร์ด <code>http://192.168.4.1</code> ปุ่ม 0° / 90° / 180° / 270°</li>
-</ol>
-</div>
-</div></body></html>
+    <!-- BOM -->
+    <section class="section" style="padding-top:8px;">
+      <div class="section-head">
+        <h2>1) อุปกรณ์ที่ต้องใช้</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>ชิ้นส่วน</th><th>รุ่น</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>บอร์ด</strong></td><td>DIYMORE ESP32-S3-N16R8 MINI (แฟลช 16 MB, PSRAM 8 MB)</td></tr>
+            <tr><td><strong>จอ</strong></td><td>ST7789 1.3 นิ้ว 240×240 SPI (โมดูลที่ไม่มีขา CS)</td></tr>
+            <tr><td><strong>แอมป์เสียง</strong></td><td>MAX98357A I2S 3 W</td></tr>
+            <tr><td><strong>ลำโพง</strong></td><td>เล็ก 4–8 โอห์ม 3 W ต่อกับแอมป์</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pinouts -->
+    <section class="section">
+      <div class="section-head">
+        <h2>2) ตารางต่อสาย (จอ ST7789 &amp; แอมป์ MAX98357A)</h2>
+        <p>GND ของจอ แอมป์ และบอร์ดต้องต่อถึงกันทั้งหมด</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card-cyan">
+          <h3>จอ ST7789 → บอร์ด ESP32-S3</h3>
+          <p class="danger-text" style="font-size:14px; margin:0 0 12px;">⚠️ VCC ของจอต่อ <strong>3V3 เท่านั้น ห้ามต่อ VIN (5V)</strong></p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>ขาจอ</th><th>ขาบอร์ด</th></tr></thead>
+              <tbody>
+                <tr><td><code>VCC</code></td><td><span class="pin-chip pwr">3V3</span></td></tr>
+                <tr><td><code>GND</code></td><td><span class="pin-chip gnd">GND</span></td></tr>
+                <tr><td><code>SCL</code></td><td><span class="pin-chip">IO12</span></td></tr>
+                <tr><td><code>SDA</code></td><td><span class="pin-chip">IO11</span></td></tr>
+                <tr><td><code>RES</code></td><td><span class="pin-chip">IO8</span></td></tr>
+                <tr><td><code>DC</code></td><td><span class="pin-chip">IO9</span></td></tr>
+                <tr><td><code>BLK</code></td><td><span class="pin-chip">IO7</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card card-cyan">
+          <h3>แอมป์ MAX98357A → บอร์ด ESP32-S3</h3>
+          <p style="color:var(--text-soft); font-size:14px; margin:0 0 12px;">ต่อ VIN (5V จาก USB) หรือต่อ 3V3 ก็ทำงานแต่เสียงเบากว่า</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>ขาแอมป์</th><th>ขาบอร์ด</th></tr></thead>
+              <tbody>
+                <tr><td><code>VIN</code></td><td><span class="pin-chip pwr">VIN (5V)</span></td></tr>
+                <tr><td><code>GND</code></td><td><span class="pin-chip gnd">GND</span></td></tr>
+                <tr><td><code>BCLK</code></td><td><span class="pin-chip">IO4</span></td></tr>
+                <tr><td><code>LRC</code></td><td><span class="pin-chip">IO5</span></td></tr>
+                <tr><td><code>DIN</code></td><td><span class="pin-chip">IO6</span></td></tr>
+                <tr><td><code>SD, GAIN</code></td><td><span class="badge badge-muted" style="margin:0">ปล่อยลอย ไม่ต้องต่อ</span></td></tr>
+                <tr><td><code>ขั้ว + และ −</code></td><td>สายลำโพง</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-danger" style="margin-top:18px;">
+        <h3 class="danger-text">🚫 ขาที่ห้ามใช้บนบอร์ดนี้</h3>
+        <ul class="spec-list" style="margin-bottom:0;">
+          <li><code>IO26, IO33–IO37</code> — ใช้กับแฟลชและ PSRAM ของรุ่น N16R8</li>
+          <li><code>IO0, IO3, IO45, IO46</code> — ขา strapping กำหนดโหมดบูต</li>
+          <li><code>TX, RX</code> — พอร์ต UART0</li>
+          <li><code>IO19, IO20</code> — ใช้กับ USB-C ของบอร์ด</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Checklist -->
+    <section class="section">
+      <div class="section-head">
+        <h2>3) เช็กหลังต่อสาย</h2>
+      </div>
+      <div class="card">
+        <ol class="ordered-steps" style="margin-top:0;">
+          <li>ตรวจว่าไม่มีสายแตะกันหรือสลับขา</li>
+          <li>เสียบ USB-C: ไฟบอร์ดติด จอสว่าง</li>
+          <li><strong>จอดำแต่ไฟพื้นหลังติด:</strong> ตรวจสาย <code>RES</code>, <code>DC</code>, <code>SCL</code>, <code>SDA</code></li>
+          <li><strong>สีแดงกับน้ำเงินสลับ หรือภาพเป็นริ้ว:</strong> สายอาจยาวเกินไป หรือลดความเร็ว SPI</li>
+          <li><strong>ไม่มีเสียง:</strong> ตรวจ <code>BCLK</code>, <code>LRC</code>, <code>DIN</code> และขา <code>SD</code> ต้องไม่ต่อ GND</li>
+          <li><strong>หมุนจอ:</strong> เข้าหน้าเว็บของบอร์ด <code>http://192.168.4.1</code> ปุ่ม <code>0° / 90° / 180° / 270°</code></li>
+        </ol>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p style="margin:0;">Dasai Eye Lab โดย <a href="https://github.com/BellBKT/Dasai-Eye-Lab" target="_blank" rel="noopener">BellBKT</a> • <a href="./">หน้าติดตั้งเฟิร์มแวร์</a> • <a href="https://bellbkt.github.io/eyes-flasher/">Eyes Flasher</a></p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

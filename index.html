@@ -1,36 +1,168 @@
-<!doctype html>
-<html lang="th"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dasai Eyes - ติดตั้งเฟิร์มแวร์</title>
-<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
-<style>
-body{margin:0;background:#0b0d12;color:#e9eef7;font:16px/1.55 system-ui,"Noto Sans Thai",Tahoma,sans-serif}
-.w{max-width:680px;margin:0 auto;padding:20px 16px}
-h1{font-size:24px;margin:8px 0}
-.box{background:#151a24;border:1px solid #2a3243;border-radius:14px;padding:16px;margin:14px 0}
-.mut{color:#8f9ab0;font-size:14px}
-code{background:#1b2230;padding:1px 6px;border-radius:6px}
-esp-web-install-button button{font:inherit;background:#5ad1ff;color:#04202b;border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer}
-</style></head><body><div class="w">
-<h1>Dasai Eyes — ติดตั้งผ่านเบราว์เซอร์</h1>
-<p class="mut">ใช้ Chrome หรือ Edge บนคอมพิวเตอร์ (เปิดผ่าน https เท่านั้น) เสียบสาย USB-C เข้าช่อง USB-C ของบอร์ด ESP32-S3 แล้วกดปุ่มด้านล่าง</p>
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dasai Eyes — ติดตั้งเฟิร์มแวร์ผ่านเบราว์เซอร์ | Dasai Eye Lab</title>
+  <meta name="description" content="ติดตั้งเฟิร์มแวร์ Dasai Eyes ลงบอร์ด ESP32-S3-N16R8 MINI ผ่านเบราว์เซอร์ พร้อมคู่มือตั้งค่าผ่าน Wi-Fi และคู่มือต่อสาย">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+</head>
+<body class="theme-dasai">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="https://bellbkt.github.io/eyes-flasher/">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <circle cx="8" cy="12" r="3.2" stroke="#22d3ee" stroke-width="2"/>
+            <circle cx="16" cy="12" r="3.2" stroke="#ff7a1a" stroke-width="2"/>
+          </svg>
+        </span>
+        <span>DASAI EYE LAB</span>
+      </a>
 
-<div class="box">
-  <h2>A) ติดตั้งเฟิร์มแวร์อย่างเดียว</h2>
-  <p>อัปเดตโปรแกรมของบอร์ด <b>ไม่แตะ GIF และเสียงที่อยู่ในบอร์ด</b> ใช้เวลาไม่นาน</p>
-  <esp-web-install-button manifest="manifest-firmware.json"><button slot="activate">ติดตั้งเฟิร์มแวร์</button></esp-web-install-button>
-</div>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
 
-<div class="box">
-  <h2>B) ติดตั้งทั้งหมด (เฟิร์มแวร์ + GIF 42 แบบ)</h2>
-  <p><b>ลบ GIF ที่คุณเพิ่มเองทั้งหมด</b> แล้วเขียนชุดเริ่มต้นลงบอร์ดใหม่ ใช้เวลานานกว่า A มาก (ไฟล์ประมาณ 10 MB)</p>
-  <esp-web-install-button manifest="manifest-full.json"><button slot="activate">ติดตั้งทั้งหมด</button></esp-web-install-button>
-</div>
+      <nav id="nav-links" class="nav-links" aria-label="เมนูหลัก">
+        <a href="https://bellbkt.github.io/eyes-flasher/">← กลับ Eyes Flasher</a>
+        <a class="active" href="./">ติดตั้งเฟิร์มแวร์</a>
+        <a href="wiring.html">คู่มือต่อสาย &amp; อุปกรณ์</a>
+      </nav>
 
-<div class="box"><a href="wiring.html"><b>📖 คู่มือต่อสาย</b></a> — บอร์ดอะไร จออะไร ต่อขาไหนบ้าง</div>
+      <div id="browser-status" class="status-pill" aria-live="polite">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="status-text">กำลังตรวจสอบเบราว์เซอร์...</span>
+      </div>
+    </div>
+  </header>
 
-<div class="box mut">
-  <b>ถ้าเชื่อมต่อบอร์ดไม่ได้:</b> กดปุ่ม BOOT บนบอร์ดค้างไว้ กดแล้วปล่อยปุ่ม RST หนึ่งครั้ง ปล่อยปุ่ม BOOT แล้วกดปุ่มติดตั้งใหม่ และเลือกพอร์ตที่ขึ้นมา<br>
-  หลังติดตั้งเสร็จ ให้กดปุ่ม RST หนึ่งครั้ง จอจะแสดงชื่อ WiFi <code>DasaiEyes</code> รหัส <code>dasai1234</code> และที่อยู่ <code>http://192.168.4.1</code>
-</div>
-</div></body></html>
+  <main class="container">
+    <div id="compat-banner" class="compat-banner" hidden role="status">
+      <span aria-hidden="true">⚠️</span>
+      <span class="compat-msg"></span>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero" style="padding-bottom:18px;">
+      <span class="eyebrow">ESP32-S3-N16R8 MINI • ST7789 240×240 + MAX98357A AUDIO</span>
+      <h1>Dasai Eyes — ติดตั้งผ่านเบราว์เซอร์</h1>
+      <p class="lead">
+        ใช้ Chrome หรือ Edge บนคอมพิวเตอร์ (เปิดผ่าน HTTPS เท่านั้น) เสียบสาย USB-C ช่องแฟลชเข้ากับบอร์ด ESP32-S3 แล้วเลือกติดตั้งด้านล่าง
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-ghost btn-sm" href="wiring.html">📖 เปิดคู่มือต่อสาย &amp; ขาห้ามใช้ →</a>
+        <a class="btn btn-ghost btn-sm" href="#wifi-control">📶 วิธีตั้งค่าผ่าน Wi-Fi หลังแฟลช ↓</a>
+      </div>
+    </section>
+
+    <!-- Flash Options -->
+    <section class="section" style="padding-top:8px;">
+      <div class="grid-2">
+        <div class="card card-cyan">
+          <div class="flash-option-head">
+            <span class="badge badge-cyan" style="margin:0">ตัวเลือก A • อัปเดตโปรแกรม</span>
+            <span class="badge badge-muted" style="margin:0">~16 MB</span>
+          </div>
+          <h2 style="margin-top:12px;">ติดตั้งเฟิร์มแวร์อย่างเดียว</h2>
+          <p style="color:var(--text-soft); margin:0 0 16px;">
+            อัปเดตเฉพาะตัวโปรแกรมของบอร์ด <strong>ไม่แตะ GIF และเสียงที่อยู่ในบอร์ด</strong> ใช้เวลาแฟลชเร็วกว่ามาก
+          </p>
+          <div class="spacer"></div>
+          <esp-web-install-button manifest="manifest-firmware.json">
+            <button slot="activate" class="btn btn-cyan">⚡ ติดตั้งเฟิร์มแวร์</button>
+            <span slot="unsupported" class="warn-text" style="font-size:13.5px">เบราว์เซอร์ไม่รองรับ กรุณาใช้ Chrome หรือ Edge บนคอมพิวเตอร์</span>
+            <span slot="not-allowed" class="warn-text" style="font-size:13.5px">ต้องเปิดผ่าน HTTPS หรือ localhost เท่านั้น</span>
+          </esp-web-install-button>
+        </div>
+
+        <div class="card card-warn">
+          <div class="flash-option-head">
+            <span class="badge badge-amber" style="margin:0">ตัวเลือก B • ติดตั้งครั้งแรก / รีเซ็ต</span>
+            <span class="badge badge-muted" style="margin:0">~29 MB</span>
+          </div>
+          <h2 style="margin-top:12px;">ติดตั้งทั้งหมด (เฟิร์มแวร์ + GIF 42 แบบ)</h2>
+          <p style="color:var(--text-soft); margin:0 0 16px;">
+            <strong class="warn-text">⚠️ ลบ GIF ที่คุณเพิ่มเองทั้งหมด</strong> แล้วเขียนชุดเริ่มต้นลงบอร์ดใหม่ ใช้เวลานานกว่าตัวเลือก A ห้ามถอดสายระหว่างแฟลช
+          </p>
+          <div class="spacer"></div>
+          <esp-web-install-button manifest="manifest-full.json">
+            <button slot="activate" class="btn btn-ghost">📦 ติดตั้งทั้งหมด (Full Install)</button>
+            <span slot="unsupported" class="warn-text" style="font-size:13.5px">เบราว์เซอร์ไม่รองรับ กรุณาใช้ Chrome หรือ Edge บนคอมพิวเตอร์</span>
+            <span slot="not-allowed" class="warn-text" style="font-size:13.5px">ต้องเปิดผ่าน HTTPS หรือ localhost เท่านั้น</span>
+          </esp-web-install-button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <h3>ถ้าเชื่อมต่อบอร์ดไม่ได้ (เข้าโหมด Bootloader)</h3>
+        <ol class="ordered-steps">
+          <li>ใช้สาย USB-C ชนิดส่งข้อมูลได้ เสียบเข้าช่อง USB-C ของบอร์ด ESP32-S3</li>
+          <li>กดปุ่ม <code>BOOT</code> บนบอร์ดค้างไว้ → กดแล้วปล่อยปุ่ม <code>RST</code> 1 ครั้ง → ปล่อยปุ่ม <code>BOOT</code></li>
+          <li>กดปุ่มติดตั้งด้านบนใหม่ แล้วเลือกพอร์ตที่ขึ้นมา</li>
+          <li>หลังติดตั้งเสร็จ <strong>กดปุ่ม <code>RST</code> 1 ครั้ง</strong> จอจะเริ่มทำงานและปล่อย Wi-Fi</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Wi-Fi Control & Usage Examples -->
+    <section id="wifi-control" class="section">
+      <div class="section-head">
+        <h2>หลังติดตั้งเสร็จ: ตั้งค่าและปรับแต่งผ่าน Wi-Fi</h2>
+        <p>ค่าที่ปรับผ่านหน้าเว็บของบอร์ดจะถูก <strong>บันทึกถาวร</strong> ลงในบอร์ด ไม่หายเมื่อปิดเปิดไฟใหม่</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card-cyan">
+          <h3>ข้อมูล Wi-Fi ของบอร์ด (กดคัดลอกได้เลย)</h3>
+          <div class="cred-box">
+            <div class="cred-row">
+              <div>
+                <span class="cred-label">ชื่อ Wi-Fi (SSID)</span>
+                <span class="cred-val">DasaiEyes</span>
+              </div>
+              <button type="button" class="copy-btn" data-copy="DasaiEyes">คัดลอก</button>
+            </div>
+            <div class="cred-row">
+              <div>
+                <span class="cred-label">รหัสผ่าน (Password)</span>
+                <span class="cred-val">dasai1234</span>
+              </div>
+              <button type="button" class="copy-btn" data-copy="dasai1234">คัดลอก</button>
+            </div>
+            <div class="cred-row">
+              <div>
+                <span class="cred-label">หน้าเว็บควบคุม (ต้องพิมพ์ http://)</span>
+                <span class="cred-val">http://192.168.4.1</span>
+              </div>
+              <button type="button" class="copy-btn" data-copy="http://192.168.4.1">คัดลอก</button>
+            </div>
+          </div>
+          <p class="warn-text" style="font-size:13.5px; margin:6px 0 0;">
+            ⚠️ หากมือถือแจ้ง "ไม่มีอินเทอร์เน็ต" ให้เลือกอยู่กับเครือข่ายนี้ต่อ และปิด 4G/5G ชั่วคราวก่อนเปิด <code>http://192.168.4.1</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>สิ่งที่ปรับแต่งได้ในหน้าควบคุม</h3>
+          <ul class="spec-list">
+            <li><strong>หมุนหน้าจอ:</strong> เลือกมุม <code>0° / 90° / 180° / 270°</code></li>
+            <li><strong>ความดังลำโพง:</strong> ปรับได้ <code>0% – 100%</code></li>
+            <li><strong>เวลาสลับแต่ละตา:</strong> ตั้งช่วงสุ่มต่ำสุด <code>3–120 วินาที</code> ถึง สูงสุด <code>3–300 วินาที</code></li>
+            <li><strong>เพิ่ม GIF ตาใหม่ผ่าน Wi-Fi ได้เลย:</strong> อัปโหลด <code>.gif</code> (แนะนำ <code>240×240 px</code>) + เลือกเสียงได้ 3 แบบ (เงียบ / ยืมเสียงเดิม / อัปไฟล์เสียง MP3-WAV เอง แปลงเป็น 16 kHz 8-bit อัตโนมัติ)</li>
+            <li><strong>จัดการรายการตา:</strong> เปิด-ปิดตาทีละแบบ, เปลี่ยนชื่อ, ข้ามไปตาถัดไป, รีสตาร์ทบอร์ด และดูพื้นที่ LittleFS คงเหลือ</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p style="margin:0;">Dasai Eye Lab โดย <a href="https://github.com/BellBKT/Dasai-Eye-Lab" target="_blank" rel="noopener">BellBKT</a> • ศูนย์รวมโปรเจกต์: <a href="https://bellbkt.github.io/eyes-flasher/">Eyes Flasher</a> • แฟลชผ่าน <a href="https://esphome.github.io/esp-web-tools/" target="_blank" rel="noopener">ESP Web Tools</a></p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
